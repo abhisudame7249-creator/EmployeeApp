@@ -1,0 +1,77 @@
+
+
+<div class="popup-overlay" *ngIf="showPopup">
+    <h2>Employee Register Success</h2>
+</div>
+
+<!-- Form Container -->
+<div class="form-container">
+  <h2>Employee Registration</h2>
+
+  <form #data="ngForm" (ngSubmit)="register(data)">
+
+    <label>Enter Name</label>
+    <input type="text" name="name" placeholder="Enter Name" ngModel>
+
+    <span class="error" *ngIf="serverErrors.name">
+      {{serverErrors.name}}
+    </span>
+
+
+    <label>Enter Email</label>
+    <input type="email" name="email" placeholder="Enter Email" ngModel>
+
+    <span class="error" *ngIf="serverErrors.email">
+      {{serverErrors.email}}
+    </span>
+
+    <label>Enter Password</label>
+    <input type="password" name="password" placeholder="Enter Password" ngModel>
+
+    <span class="error" *ngIf="serverErrors.password">
+      {{serverErrors.password}}
+    </span>
+
+    <label>Address</label>
+    <select name="address" ngModel>
+      <option value="">Select City</option>
+      <option value="Pune">Pune</option>
+      <option value="Mumbai">Mumbai</option>
+      <option value="Barshi">Barshi</option>
+    </select>
+
+    <span class="error" *ngIf="serverErrors.address">
+      {{serverErrors.address}}
+    </span>
+    
+    <label>Department</label>
+    <select name="department" ngModel>
+      <option value="">Select Department</option>
+      <option value="IT">IT</option>
+      <option value="HR">HR</option>
+      <option value="Sales">Sales</option>
+    </select>
+        <span class="error" *ngIf="serverErrors.department">
+      {{serverErrors.department}}
+    </span>
+
+    <label>Enter Salary</label>
+    <input type="number" name="salary" placeholder="Enter Salary" ngModel>
+    <span class="error" *ngIf="serverErrors.salary">
+      {{serverErrors.salary}}
+    </span>
+
+
+    <label>Gender:</label>
+    <div >
+      <input type="radio" value="Male" name="gender" ngModel> Male
+      <input type="radio" value="Female" name="gender" ngModel> Female
+    </div>
+    <span class="error" *ngIf="serverErrors.gender">
+      {{serverErrors.gender}}
+    </span>
+
+    <button type="submit">Register</button>
+
+  </form>
+</div>
